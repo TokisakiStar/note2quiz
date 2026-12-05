@@ -1,0 +1,15 @@
+Photosynthesis in the Leaf
+
+Photosynthesis is the process by which green plants, algae, and some bacteria convert light energy into chemical energy stored in glucose. It happens mainly inside the chloroplast, an organelle found in large numbers in the cells of a leaf.
+
+Chlorophyll is the green pigment that absorbs light, mostly in the blue and red parts of the visible spectrum, and reflects green light. That is why leaves look green to us. Chlorophyll molecules sit in the thylakoid membranes, which are flattened sacs stacked into piles called grana.
+
+The light reactions take place in the thylakoid membrane. Absorbed light energy splits water molecules in a step called photolysis, and oxygen is released as a by-product. The energy captured here is stored in ATP and NADPH, two energy-carrying molecules that power the next stage.
+
+The Calvin cycle takes place in the stroma, the fluid that surrounds the thylakoids. There, the enzyme RuBisCO fixes carbon dioxide from the air into a small organic molecule. Using the ATP and NADPH produced by the light reactions, the Calvin cycle reduces that molecule and eventually builds glucose.
+
+Carbon dioxide enters the leaf through tiny pores called stomata. The same pores let oxygen escape, and they close when the plant needs to save water. Water and dissolved minerals travel up from the roots through the xylem.
+
+Several factors limit how fast photosynthesis can run: light intensity, carbon dioxide concentration, and temperature. At very high temperatures the enzymes that drive the Calvin cycle lose their shape and stop working, so the rate falls again.
+
+Photosynthesis matters because it feeds almost every food chain on Earth and supplies the oxygen in the air we breathe.

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Note2Quiz — turn your notes into a quiz</title>
+<meta name="description" content="Paste lecture notes and get a summary, keyword map, flashcards and practice questions. Runs entirely in your browser.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3EN2%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">N2</span>
+      <span class="brand-name">Note2Quiz</span>
+    </a>
+    <p class="privacy">
+      <svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z"/></svg>
+      Your notes stay in your browser. No account, no upload.
+    </p>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <section class="hero">
+    <h1>Turn your notes into a quiz.</h1>
+    <p class="lede">Paste lecture notes, get a summary, key terms, flashcards and practice questions. English and 中文 both work.</p>
+  </section>
+
+  <section class="card input-card no-print" aria-labelledby="inputTitle">
+    <h2 id="inputTitle" class="sr-only">Your notes</h2>
+    <label class="sr-only" for="notes">Paste your notes</label>
+    <textarea id="notes" spellcheck="false" placeholder="Paste your notes here — a lecture, a textbook section, or your own summary.&#10;&#10;English or 中文 both work."></textarea>
+
+    <div class="input-meta">
+      <span id="wordCount">0 words</span>
+      <span class="meta-dot" aria-hidden="true">·</span>
+      <span id="sentenceCount">0 sentences</span>
+    </div>
+
+    <div class="input-actions">
+      <div class="input-actions-left">
+        <button type="button" id="sampleBtn" class="btn btn-ghost">Use sample notes</button>
+        <button type="button" id="clearBtn" class="btn btn-ghost">Clear</button>
+      </div>
+      <button type="button" id="generateBtn" class="btn btn-primary">Generate quiz</button>
+    </div>
+
+    <p class="fineprint">Everything runs on this device. Your notes are saved in this browser so a refresh will not lose them.</p>
+  </section>
+
+  <div id="notice" class="notice" role="status" hidden></div>
+
+  <div id="emptyState" class="empty">
+    <p>Nothing generated yet. Paste notes above, or load the sample to see what you get.</p>
+  </div>
+
+  <section id="results" class="results" hidden>
+
+    <article class="card" aria-labelledby="summaryTitle">
+      <div class="card-head">
+        <h2 id="summaryTitle">Summary</h2>
+        <span class="badge" id="summaryBadge">3 lines</span>
+      </div>
+      <ol id="summaryList" class="summary-list"></ol>
+    </article>
+
+    <article class="card" aria-labelledby="kwTitle">
+      <div class="card-head">
+        <h2 id="kwTitle">Keywords</h2>
+        <span class="hint">Click a term to see the sentence it came from</span>
+      </div>
+      <div id="keywordChips" class="chips"></div>
+      <div id="kwDetail" class="kw-detail" hidden></div>
+    </article>
+
+    <article class="card" aria-labelledby="flashTitle">
+      <div class="card-head">
+        <h2 id="flashTitle">Flashcards</h2>
+        <span class="hint">Click a card to flip it</span>
+      </div>
+      <div id="flashcards" class="flash-grid"></div>
+    </article>
+
+    <article class="card" aria-labelledby="mcqTitle">
+      <div class="card-head">
+        <h2 id="mcqTitle">Multiple choice</h2>
+        <span class="badge" id="mcqCount">5 questions</span>
+      </div>
+      <div id="mcqList" class="q-list"></div>
+    </article>
+
+    <article class="card" aria-labelledby="clozeTitle">
+      <div class="card-head">
+        <h2 id="clozeTitle">Fill in the blank</h2>
+        <span class="badge" id="clozeCount">3 questions</span>
+      </div>
+      <div id="clozeList" class="q-list"></div>
+    </article>
+
+    <div class="actions no-print">
+      <button type="button" id="submitBtn" class="btn btn-primary">Check my answers</button>
+      <button type="button" id="copyBtn" class="btn">Copy results</button>
+      <button type="button" id="printBtn" class="btn">Print</button>
+    </div>
+
+    <article id="scoreCard" class="card score-card" hidden aria-live="polite">
+      <div class="score-top">
+        <div class="score-number">
+          <span id="scoreValue">0 / 0</span>
+          <span class="score-label">correct</span>
+        </div>
+        <div class="score-meter" aria-hidden="true"><span id="scoreBar"></span></div>
+      </div>
+      <h3 id="scoreHeadline" class="score-headline"></h3>
+      <p id="scoreBreakdown" class="score-breakdown"></p>
+      <div id="reviewList" class="review-list"></div>
+      <button type="button" id="againBtn" class="btn btn-primary no-print">Practice again</button>
+    </article>
+
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Note2Quiz</strong> — a SLAY HACKS 2026 entry. One page, no backend, no tracking.</p>
+    <p class="muted">Built with plain HTML, CSS and JavaScript. Works offline.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
